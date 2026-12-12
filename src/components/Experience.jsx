@@ -15,14 +15,29 @@ import {
 const Experience = () => {
   const experiences = [
     {
-      role: "Full Stack Developer",
-      company: "CODEALPHA",
-      duration: "Jul 2026 – Present",
+      role: "Junior Full Stack Developer",
+      company: "Outbustech",
+      duration: "Jul 2026 – August 2026",
       location: "Remote",
       type: "Professional Experience",
       icon: <FaLaptopCode />,
       description:
-        "Working on full-stack web development tasks, contributing to modern web applications and implementing frontend and backend functionality using contemporary development technologies.",
+        "Building and maintaining web applications, implementing frontend and backend functionality, and collaborating with cross-functional teams to deliver high-quality software solutions.",
+      technologies: [
+        "Various Tech Stacks",
+        "Various Libraries, Frameworks, and Tools",
+        "Various Databases, Libraries, Modules, Packages",
+      ],
+    },
+    {
+      role: "Full Stack Developer",
+      company: "CODEALPHA",
+      duration: "Jul 2026 – August 2026",
+      location: "Remote",
+      type: "Professional Experience",
+      icon: <FaLaptopCode />,
+      description:
+        "Worked on full-stack web development tasks, contributing to modern web applications and implementing frontend and backend functionality using contemporary development technologies.",
       technologies: [
         "React.js",
         "Node.js",
@@ -35,12 +50,12 @@ const Experience = () => {
     {
       role: "Email Marketing & Management",
       company: "GAOTEK INC.",
-      duration: "Feb 2026 – Present",
+      duration: "Feb 2026 – September 2026",
       location: "Remote",
       type: "Professional Experience",
       icon: <FaEnvelope />,
       description:
-        "Managing email marketing and related administrative activities with a strong focus on data accuracy, record management, verification, and maintaining consistent quality across tasks.",
+        "Managed email marketing and related administrative activities with a strong focus on data accuracy, record management, verification, and maintaining consistent quality across tasks.",
       technologies: [
         "Email Management",
         "Data Management",

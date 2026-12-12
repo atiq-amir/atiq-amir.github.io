@@ -11,13 +11,15 @@ function Hero() {
 
       <div className="hero-container">
 
-        {/* Left Content */}
+        {/* =====================================================
+            LEFT CONTENT
+        ===================================================== */}
         <div className="hero-content">
 
           {/* Availability Badge */}
           <div className="availability">
             <span className="availability-dot"></span>
-            Open to opportunities
+            Available for Work & Collaboration
           </div>
 
           {/* Main Heading */}
@@ -33,23 +35,26 @@ function Hero() {
             </span>
           </h1>
 
-          {/* Description */}
+          {/* Professional Description */}
           <p className="hero-description">
-            I build modern full-stack web applications and practical
-            digital solutions using technologies like React.js,
-            Node.js, Express.js, MongoDB and more. I enjoy turning
-            ideas into reliable and meaningful digital experiences.
+            I design and develop scalable websites, full-stack web
+            applications, and custom software solutions using modern
+            technologies across multiple development stacks. From
+            intuitive user interfaces and secure backend systems to
+            database architecture, API integrations, and deployment,
+            I transform complex requirements into reliable,
+            high-performance digital experiences.
           </p>
 
-          {/* Buttons */}
+          {/* Primary Actions */}
           <div className="hero-buttons">
 
             <a
               href="#projects"
               className="hero-btn primary-btn"
             >
-              View My Work
-              <span>↗</span>
+              Explore My Projects
+              <span aria-hidden="true">↗</span>
             </a>
 
             <a
@@ -58,37 +63,46 @@ function Hero() {
               className="hero-btn secondary-btn"
             >
               Download CV
-              <span>↓</span>
+              <span aria-hidden="true">↓</span>
             </a>
 
           </div>
 
-          {/* Social Links */}
+          {/* Professional & Social Links */}
           <div className="hero-socials">
 
             <a
               href="https://github.com/atiq-amir"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub"
+              aria-label="Visit my GitHub profile"
             >
               GitHub
             </a>
 
-            <span className="social-divider"></span>
+            <span
+              className="social-divider"
+              aria-hidden="true"
+            ></span>
 
             <a
               href="https://linkedin.com/in/atiq-aamir-36653b36b"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn"
+              aria-label="Visit my LinkedIn profile"
             >
               LinkedIn
             </a>
 
-            <span className="social-divider"></span>
+            <span
+              className="social-divider"
+              aria-hidden="true"
+            ></span>
 
-            <a href="mailto:atiqqaptech@gmail.com">
+            <a
+              href="mailto:atiqqaptech@gmail.com"
+              aria-label="Contact me via email"
+            >
               Email
             </a>
 
@@ -96,12 +110,14 @@ function Hero() {
 
         </div>
 
-        {/* Right Visual */}
+        {/* =====================================================
+            RIGHT VISUAL — DEVELOPER CODE WINDOW
+        ===================================================== */}
         <div className="hero-visual">
 
           <div className="code-window">
 
-            {/* Window Header */}
+            {/* Code Window Header */}
             <div className="window-header">
 
               <div className="window-dots">
@@ -118,9 +134,10 @@ function Hero() {
 
             </div>
 
-            {/* Code */}
+            {/* Developer Profile Code */}
             <div className="code-content">
 
+              {/* Object Declaration */}
               <div>
                 <span className="code-purple">const</span>{" "}
                 <span className="code-blue">developer</span>{" "}
@@ -128,6 +145,7 @@ function Hero() {
                 <span className="code-yellow">{"{"}</span>
               </div>
 
+              {/* Developer Name */}
               <div className="code-indent">
                 <span className="code-blue">name</span>
                 <span className="code-white">:</span>{" "}
@@ -137,6 +155,7 @@ function Hero() {
                 <span className="code-white">,</span>
               </div>
 
+              {/* Professional Role */}
               <div className="code-indent">
                 <span className="code-blue">role</span>
                 <span className="code-white">:</span>{" "}
@@ -146,36 +165,22 @@ function Hero() {
                 <span className="code-white">,</span>
               </div>
 
+              {/* Technology Stacks */}
               <div className="code-indent">
-                <span className="code-blue">stack</span>
+                <span className="code-blue">stacks</span>
                 <span className="code-white">:</span>{" "}
                 <span className="code-yellow">[</span>
               </div>
 
               <div className="code-indent-more">
                 <span className="code-green">
-                  "React.js"
+                  "MERN", "PERN", "MEAN",
                 </span>
-                <span className="code-white">,</span>
               </div>
 
               <div className="code-indent-more">
                 <span className="code-green">
-                  "Node.js"
-                </span>
-                <span className="code-white">,</span>
-              </div>
-
-              <div className="code-indent-more">
-                <span className="code-green">
-                  "Express.js"
-                </span>
-                <span className="code-white">,</span>
-              </div>
-
-              <div className="code-indent-more">
-                <span className="code-green">
-                  "MongoDB"
+                  "ASP.NET Core", "PHP/Laravel", WordPress, Shopify
                 </span>
               </div>
 
@@ -184,59 +189,218 @@ function Hero() {
                 <span className="code-white">,</span>
               </div>
 
+              {/* Technical Expertise */}
+              <div className="code-indent">
+                <span className="code-blue">technologies</span>
+                <span className="code-white">:</span>{" "}
+                <span className="code-yellow">{"{"}</span>
+              </div>
+
+              {/* Frontend Technologies */}
+              <div className="code-indent-more">
+                <span className="code-blue">frontend</span>
+                <span className="code-white">:</span>{" "}
+                <span className="code-yellow">[</span>
+              </div>
+
+              <div
+                className="code-indent-more"
+                style={{ paddingLeft: "48px" }}
+              >
+                <span className="code-green">
+                  "React", "Next.js", "Angular",
+                </span>
+              </div>
+
+              <div
+                className="code-indent-more"
+                style={{ paddingLeft: "48px" }}
+              >
+                <span className="code-green">
+                  "Vue.js", "TypeScript"
+                </span>
+              </div>
+
+              <div className="code-indent-more">
+                <span className="code-yellow">]</span>
+                <span className="code-white">,</span>
+              </div>
+
+              {/* Backend Technologies */}
+              <div className="code-indent-more">
+                <span className="code-blue">backend</span>
+                <span className="code-white">:</span>{" "}
+                <span className="code-yellow">[</span>
+              </div>
+
+              <div
+                className="code-indent-more"
+                style={{ paddingLeft: "48px" }}
+              >
+                <span className="code-green">
+                  "Node.js", "Express.js",
+                </span>
+              </div>
+
+              <div
+                className="code-indent-more"
+                style={{ paddingLeft: "48px" }}
+              >
+                <span className="code-green">
+                  "C#", "ASP.NET Core",
+                </span>
+              </div>
+
+              <div
+                className="code-indent-more"
+                style={{ paddingLeft: "48px" }}
+              >
+                <span className="code-green">
+                  "PHP", "Laravel"
+                </span>
+              </div>
+
+              <div className="code-indent-more">
+                <span className="code-yellow">]</span>
+                <span className="code-white">,</span>
+              </div>
+
+              {/* Database Technologies */}
+              <div className="code-indent-more">
+                <span className="code-blue">databases</span>
+                <span className="code-white">:</span>{" "}
+                <span className="code-yellow">[</span>
+              </div>
+
+              <div
+                className="code-indent-more"
+                style={{ paddingLeft: "48px" }}
+              >
+                <span className="code-green">
+                  "MongoDB", "PostgreSQL",
+                </span>
+              </div>
+
+              <div
+                className="code-indent-more"
+                style={{ paddingLeft: "48px" }}
+              >
+                <span className="code-green">
+                  "SQL Server", "MySQL"
+                </span>
+              </div>
+
+              <div className="code-indent-more">
+                <span className="code-yellow">]</span>
+              </div>
+
+              {/* Close Technologies Object */}
+              <div className="code-indent">
+                <span className="code-yellow">{"}"}</span>
+                <span className="code-white">,</span>
+              </div>
+
+              {/* Development Services */}
+              <div className="code-indent">
+                <span className="code-blue">builds</span>
+                <span className="code-white">:</span>{" "}
+                <span className="code-yellow">[</span>
+              </div>
+
+              <div className="code-indent-more">
+                <span className="code-green">
+                  "Websites", "Web Applications",
+                </span>
+              </div>
+
+              <div className="code-indent-more">
+                <span className="code-green">
+                  "Custom Software", "REST APIs",
+                </span>
+              </div>
+
+              <div className="code-indent-more">
+                <span className="code-green">
+                  "Enterprise Solutions"
+                </span>
+              </div>
+
+              <div className="code-indent">
+                <span className="code-yellow">]</span>
+                <span className="code-white">,</span>
+              </div>
+
+              {/* Engineering Principles */}
               <div className="code-indent">
                 <span className="code-blue">focus</span>
                 <span className="code-white">:</span>{" "}
                 <span className="code-green">
-                  "Full-Stack Development"
+                  "Quality & Scalability"
                 </span>
                 <span className="code-white">,</span>
               </div>
 
+              {/* Professional Mindset */}
               <div className="code-indent">
-                <span className="code-blue">passion</span>
+                <span className="code-blue">mindset</span>
                 <span className="code-white">:</span>{" "}
                 <span className="code-green">
-                  "Building useful things"
+                  "Continuous Innovation"
                 </span>
               </div>
 
+              {/* Close Developer Object */}
               <div>
                 <span className="code-yellow">{"}"}</span>
+                <span className="code-white">;</span>
               </div>
 
+              {/* Animated Cursor */}
               <div className="code-cursor"></div>
 
             </div>
 
           </div>
 
-          {/* Floating Cards */}
+          {/* =====================================================
+              FLOATING EXPERTISE CARDS
+          ===================================================== */}
 
+          {/* Multi-Stack Development Card */}
           <div className="floating-card card-top">
-            <span className="floating-icon">
+            <span
+              className="floating-icon"
+              aria-hidden="true"
+            >
               &lt;/&gt;
             </span>
 
             <div>
-              <strong>Full Stack</strong>
-              <small>Frontend + Backend</small>
+              <strong>Multi-Stack Developer</strong>
+              <small>Modern & Versatile Technologies</small>
             </div>
           </div>
 
+          {/* Software Engineering Card */}
           <div className="floating-card card-bottom">
-            <span className="floating-icon">
+            <span
+              className="floating-icon"
+              aria-hidden="true"
+            >
               ✦
             </span>
 
             <div>
-              <strong>Real-Time Apps</strong>
-              <small>Building connected experiences</small>
+              <strong>End-to-End Development</strong>
+              <small>From Concept to Deployment</small>
             </div>
           </div>
 
-          {/* Decorative Circle */}
-          <div className="hero-orbit">
+          {/* Decorative Orbit */}
+          <div
+            className="hero-orbit"
+            aria-hidden="true"
+          >
             <div className="orbit-dot"></div>
           </div>
 
@@ -248,14 +412,13 @@ function Hero() {
       <a
         href="#about"
         className="scroll-indicator"
+        aria-label="Scroll to the about section"
       >
         <span className="scroll-mouse">
           <span></span>
         </span>
 
-        <span>
-          Scroll to explore
-        </span>
+        <span>Scroll to explore</span>
       </a>
 
     </section>
@@ -263,4 +426,3 @@ function Hero() {
 }
 
 export default Hero;
-
