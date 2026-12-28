@@ -1,0 +1,8 @@
+/* The atom is centred on the pointer: its nucleus is the point that clicks.
+   The white edge keeps it visible on the dark footer and buttons. */
+.cursor { position: fixed; top: 0; left: 0; z-index: 1000; width: 36px; height: 36px; margin: -18px; pointer-events: none; opacity: 0; filter: drop-shadow(0 0 1px var(--color-paper)) drop-shadow(0 0 1px var(--color-paper)); transition: opacity 200ms; }
+.cursor svg { display: block; width: 100%; height: 100%; overflow: visible; fill: var(--color-ink); animation: atom-spin 4s linear infinite; }
+.cursor ellipse { fill: none; stroke: var(--color-ink); stroke-width: 1.2; }
+.has-cursor, .has-cursor * { cursor: none !important; }
+.has-cursor .cursor { opacity: 1; }
+@keyframes atom-spin { to { transform: rotate(360deg); } }

@@ -1,5 +1,5 @@
-
-import React from "react";
+import RisingWords from "./RisingWords";
+import { useEntrance } from "../hooks/useEntrance";
 import "./css/Skills.css";
 
 import {
@@ -22,321 +22,172 @@ import {
   FaCogs,
 } from "react-icons/fa";
 
-function Skills() {
-  const skillCategories = [
-    {
-      title: "Frontend Development",
-      description:
-        "Building responsive, interactive and user-friendly interfaces.",
-      icon: "</>",
-      skills: [
-        {
-          name: "HTML5",
-          level: "Advanced",
-          icon: FaHtml5,
-          className: "html-icon",
-        },
-        {
-          name: "CSS3",
-          level: "Advanced",
-          icon: FaCss3Alt,
-          className: "css-icon",
-        },
-        {
-          name: "JavaScript",
-          level: "Intermediate",
-          icon: FaJs,
-          className: "js-icon",
-        },
-        {
-          name: "React.js",
-          level: "Intermediate",
-          icon: FaReact,
-          className: "react-icon",
-        },
-        {
-          name: "Bootstrap",
-          level: "Advanced",
-          icon: FaBootstrap,
-          className: "bootstrap-icon",
-        },
-        {
-          name: "WordPress",
-          level: "Intermediate",
-          icon: FaWordpress,
-          className: "wordpress-icon",
-        },
-      ],
-    },
+const skillCategories = [
+  {
+    title: "Frontend Development",
+    skills: [
+      {
+        name: "HTML5",
+        icon: FaHtml5,
+      },
+      {
+        name: "CSS3",
+        icon: FaCss3Alt,
+      },
+      {
+        name: "JavaScript",
+        icon: FaJs,
+      },
+      {
+        name: "React.js",
+        icon: FaReact,
+      },
+      {
+        name: "Bootstrap",
+        icon: FaBootstrap,
+      },
+      {
+        name: "WordPress",
+        icon: FaWordpress,
+      },
+    ],
+  },
 
-    {
-      title: "Backend Development",
-      description:
-        "Developing server-side applications, APIs and full-stack solutions.",
-      icon: "{}",
-      skills: [
-        {
-          name: "PHP",
-          level: "Intermediate",
-          icon: FaPhp,
-          className: "php-icon",
-        },
-        {
-          name: "Laravel",
-          level: "Intermediate",
-          icon: FaLaravel,
-          className: "laravel-icon",
-        },
-        {
-          name: "Node.js",
-          level: "Intermediate",
-          icon: FaNodeJs,
-          className: "node-icon",
-        },
-        {
-          name: "Express.js",
-          level: "Intermediate",
-          icon: FaServer,
-          className: "express-icon",
-        },
-        {
-          name: "ASP.NET Core",
-          level: "Intermediate",
-          icon: FaCode,
-          className: "aspnet-icon",
-        },
-        {
-          name: "C#",
-          level: "Intermediate",
-          icon: FaCode,
-          className: "csharp-icon",
-        },
-      ],
-    },
+  {
+    title: "Backend Development",
+    skills: [
+      {
+        name: "PHP",
+        icon: FaPhp,
+      },
+      {
+        name: "Laravel",
+        icon: FaLaravel,
+      },
+      {
+        name: "Node.js",
+        icon: FaNodeJs,
+      },
+      {
+        name: "Express.js",
+        icon: FaServer,
+      },
+      {
+        name: "ASP.NET Core",
+        icon: FaCode,
+      },
+      {
+        name: "C#",
+        icon: FaCode,
+      },
+    ],
+  },
 
-    {
-      title: "Database & Cloud",
-      description:
-        "Working with relational databases, NoSQL systems and cloud technologies.",
-      icon: "DB",
-      skills: [
-        {
-          name: "MySQL",
-          level: "Intermediate",
-          icon: FaDatabase,
-          className: "mysql-icon",
-        },
-        {
-          name: "MS SQL Server",
-          level: "Intermediate",
-          icon: FaDatabase,
-          className: "sqlserver-icon",
-        },
-        {
-          name: "MongoDB",
-          level: "Intermediate",
-          icon: FaDatabase,
-          className: "mongodb-icon",
-        },
-        {
-          name: "Azure",
-          level: "Intermediate",
-          icon: FaCloud,
-          className: "azure-icon",
-        },
-      ],
-    },
+  {
+    title: "Database & Cloud",
+    skills: [
+      {
+        name: "MySQL",
+        icon: FaDatabase,
+      },
+      {
+        name: "MS SQL Server",
+        icon: FaDatabase,
+      },
+      {
+        name: "MongoDB",
+        icon: FaDatabase,
+      },
+      {
+        name: "Azure",
+        icon: FaCloud,
+      },
+    ],
+  },
 
-    {
-      title: "Real-Time & APIs",
-      description:
-        "Building connected applications with real-time communication and APIs.",
-      icon: "↔",
-      skills: [
-        {
-          name: "Socket.io",
-          level: "Intermediate",
-          icon: FaServer,
-          className: "socket-icon",
-        },
-        {
-          name: "WebRTC",
-          level: "Intermediate",
-          icon: FaCode,
-          className: "webrtc-icon",
-        },
-        {
-          name: "RESTful APIs",
-          level: "Intermediate",
-          icon: FaServer,
-          className: "api-icon",
-        },
-        {
-          name: "JWT Authentication",
-          level: "Intermediate",
-          icon: FaCogs,
-          className: "jwt-icon",
-        },
-      ],
-    },
+  {
+    title: "Real-Time & APIs",
+    skills: [
+      {
+        name: "Socket.io",
+        icon: FaServer,
+      },
+      {
+        name: "WebRTC",
+        icon: FaCode,
+      },
+      {
+        name: "RESTful APIs",
+        icon: FaServer,
+      },
+      {
+        name: "JWT Authentication",
+        icon: FaCogs,
+      },
+    ],
+  },
 
-    {
-      title: "Tools & Version Control",
-      description:
-        "Tools and workflows used to develop, manage and maintain projects.",
-      icon: "⌘",
-      skills: [
-        {
-          name: "Git",
-          level: "Intermediate",
-          icon: FaGitAlt,
-          className: "git-icon",
-        },
-        {
-          name: "GitHub",
-          level: "Intermediate",
-          icon: FaGithub,
-          className: "github-icon",
-        },
-        {
-          name: "Microsoft Office",
-          level: "Advanced",
-          icon: FaMicrosoft,
-          className: "office-icon",
-        },
-        {
-          name: "MS Excel",
-          level: "Advanced",
-          icon: FaMicrosoft,
-          className: "excel-icon",
-        },
-      ],
-    },
-  ];
+  {
+    title: "Tools & Version Control",
+    skills: [
+      {
+        name: "Git",
+        icon: FaGitAlt,
+      },
+      {
+        name: "GitHub",
+        icon: FaGithub,
+      },
+      {
+        name: "Microsoft Office",
+        icon: FaMicrosoft,
+      },
+      {
+        name: "MS Excel",
+        icon: FaMicrosoft,
+      },
+    ],
+  },
+];
+
+const TITLE = "My Skills";
+
+function SkillCard({ category }) {
+  const card = useEntrance();
 
   return (
-    <section className="skills-section" id="skills">
-      <div className="skills-container">
+    <li className="skill-card" ref={card}>
+      <h3>{category.title}</h3>
+      <ul className="skill-tiles">
+        {category.skills.map(({ name, icon: Icon }, i) => (
+          <li key={name} style={{ "--i": i }}>
+            <Icon aria-hidden="true" />
+            <span>{name}</span>
+          </li>
+        ))}
+      </ul>
+    </li>
+  );
+}
 
-        {/* Section Heading */}
-        <div className="skills-heading">
-          <span className="section-label">
-            TECHNICAL SKILLS
-          </span>
+function Skills() {
+  const heading = useEntrance();
 
-          <h2>
-            Tools I use to <span>build.</span>
-          </h2>
+  return (
+    <section className="skills" id="skills">
+      <div className="wrap">
+        <h2 className="skills-title" aria-label={TITLE} ref={heading}>
+          <RisingWords text={TITLE} />
+        </h2>
 
-          <p>
-            Technologies, development tools and technical skills
-            I use to build modern, responsive and practical
-            digital solutions.
-          </p>
-        </div>
-
-        {/* Skills Grid */}
-        <div className="skills-grid">
-
-          {skillCategories.map((category, index) => (
-            <div
-              className="skill-category"
-              key={category.title}
-              style={{
-                "--category-index": index,
-              }}
-            >
-
-              {/* Category Header */}
-              <div className="category-header">
-
-                <div className="category-icon">
-                  {category.icon}
-                </div>
-
-                <div>
-                  <h3>{category.title}</h3>
-
-                  <p>{category.description}</p>
-                </div>
-
-              </div>
-
-              {/* Skills */}
-              <div className="skill-list">
-
-                {category.skills.map((skill) => {
-                  const Icon = skill.icon;
-
-                  return (
-                    <div
-                      className="skill-item"
-                      key={skill.name}
-                    >
-
-                      <div
-                        className={`skill-icon ${skill.className}`}
-                      >
-                        <Icon />
-                      </div>
-
-                      <div className="skill-info">
-                        <strong>
-                          {skill.name}
-                        </strong>
-
-                        <span>
-                          {skill.level}
-                        </span>
-                      </div>
-
-                      <div className="skill-arrow">
-                        ↗
-                      </div>
-
-                    </div>
-                  );
-                })}
-
-              </div>
-
-            </div>
+        <ul className="skills-grid">
+          {skillCategories.map((category) => (
+            <SkillCard key={category.title} category={category} />
           ))}
-
-        </div>
-
-        {/* Currently Learning */}
-        <div className="skills-footer">
-
-          <span>
-            Currently exploring
-          </span>
-
-          <div className="learning-tech">
-
-            <div className="learning-item">
-              <span>01</span>
-              React Ecosystem
-            </div>
-
-            <div className="learning-item">
-              <span>02</span>
-              Full-Stack Development
-            </div>
-
-            <div className="learning-item">
-              <span>03</span>
-              Real-Time Applications
-            </div>
-
-          </div>
-
-        </div>
-
+        </ul>
       </div>
     </section>
   );
 }
 
 export default Skills;
-

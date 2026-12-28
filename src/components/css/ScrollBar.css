@@ -1,0 +1,12 @@
+.scrollbar { display: none; }
+
+/* Only with a mouse and with scripts running; otherwise the native bar stays. */
+@media (pointer: fine) and (scripting: enabled) {
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+  .scrollbar { display: block; position: fixed; top: 8px; right: 2px; bottom: 8px; width: 16px; z-index: 900; touch-action: none; mix-blend-mode: difference; animation: scrollbar-in 700ms var(--ease-out) 1100ms backwards; }
+  .scrollbar.idle, html:has(.navbar-links.open) .scrollbar { display: none; }
+  .scrollbar-thumb { width: 6px; margin-left: auto; margin-right: 3px; border-radius: 999px; background: var(--color-paper); transition: width 300ms var(--ease-out), margin 300ms var(--ease-out); }
+  .scrollbar:hover .scrollbar-thumb, .scrollbar.held .scrollbar-thumb { width: 12px; margin-right: 0; }
+}
+@keyframes scrollbar-in { from { opacity: 0; translate: 16px 0; } }

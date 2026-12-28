@@ -1,113 +1,53 @@
-
-import React from "react";
+import RisingWords from "./RisingWords";
+import { useEntrance } from "../hooks/useEntrance";
 import "./css/Education.css";
 
-import {
-  FaGraduationCap,
-  FaCalendarAlt,
-  FaMapMarkerAlt,
-  FaChartLine,
-} from "react-icons/fa";
+const educationData = [
+  {
+    degree: "Advanced Diploma in Software Engineering",
+    institute: "Aptech Global Learning Solutions",
+    duration: "In Progress",
+    location: "Karachi, Pakistan",
+    status: "Currently Studying",
+    cgpa: "3.00 CGPA",
+  },
+];
 
-const Education = () => {
-  const educationData = [
-    {
-      degree: "Advanced Diploma in Software Engineering",
-      institute: "Aptech Global Learning Solutions",
-      duration: "In Progress",
-      location: "Karachi, Pakistan",
-      description:
-        "Currently pursuing an advanced software engineering diploma with a focus on programming, web development, databases, software engineering principles, and modern application development technologies.",
-      status: "Currently Studying",
-      cgpa: "3.00 CGPA",
-    },
-  ];
+const TITLE = "My Education";
+
+function Entry({ item }) {
+  const entry = useEntrance();
 
   return (
-    <section className="education-section" id="education">
-      <div className="education-container">
+    <article className="edu-entry" ref={entry}>
+      <div className="edu-main">
+        <h3>{item.degree}</h3>
+        <p className="edu-institute">{item.institute}</p>
+        <dl>
+          <div><dt>Status</dt><dd>{item.status}</dd></div>
+          <div><dt>Location</dt><dd>{item.location}</dd></div>
+        </dl>
+      </div>
 
-        {/* Section Heading */}
-        <div className="education-heading">
-          <span className="education-subtitle">
-            MY JOURNEY
-          </span>
+    </article>
+  );
+}
 
-          <h2>
-            Education <span>& Learning</span>
-          </h2>
+function Education() {
+  const heading = useEntrance();
 
-          <p>
-            The academic foundation and technical knowledge shaping
-            my journey as a software engineer.
-          </p>
-        </div>
-
-        {/* Education Timeline */}
-        <div className="education-timeline">
-          {educationData.map((item, index) => (
-            <div
-              className={`education-item ${
-                index % 2 === 0 ? "left" : "right"
-              }`}
-              key={item.degree}
-            >
-
-              {/* Timeline Icon */}
-              <div className="education-icon">
-                <FaGraduationCap />
-              </div>
-
-              {/* Education Card */}
-              <div className="education-card">
-
-                <div className="education-card-top">
-                  <span className="education-status">
-                    {item.status}
-                  </span>
-
-                  <span className="education-number">
-                    01
-                  </span>
-                </div>
-
-                <h3>{item.degree}</h3>
-
-                <h4>{item.institute}</h4>
-
-                {/* Education Meta */}
-                <div className="education-meta">
-
-                  <span>
-                    <FaCalendarAlt />
-                    {item.duration}
-                  </span>
-
-                  <span>
-                    <FaMapMarkerAlt />
-                    {item.location}
-                  </span>
-
-                  <span>
-                    <FaChartLine />
-                    {item.cgpa}
-                  </span>
-
-                </div>
-
-                <p>{item.description}</p>
-
-                <div className="education-line"></div>
-
-              </div>
-            </div>
-          ))}
-        </div>
-
+  return (
+    <section className="education" id="education">
+      <div className="wrap">
+        <h2 className="edu-title" aria-label={TITLE} ref={heading}>
+          <RisingWords text={TITLE} />
+        </h2>
+        {educationData.map((item) => (
+          <Entry key={item.degree} item={item} />
+        ))}
       </div>
     </section>
   );
-};
+}
 
 export default Education;
-

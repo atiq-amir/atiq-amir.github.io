@@ -1,21 +1,107 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* Hallmark · theme: custom · idea: "a living face under a giant name" · vibe: "light, huge type, tactile depth" · redesign: full · style reference supplied by the user (Kanit, huge heads, pill buttons, sticky project cards), light theme by request */
+:root {
+  --color-paper: #ffffff;
+  --color-paper-2: #f3f4f6;
+  --color-placeholder: #c0c0c0;
+  --color-whatsapp-hover: #128c7e;
+  --color-github: #24292f;
+  --color-linkedin: #0a66c2;
+  --color-ink: #0c0c0c;
+  --color-muted: #55595f;
+  --color-rule: rgb(12 12 12 / 0.14);
+  --color-violet: #7621b0;
+  --color-magenta: #b600a8;
+  --color-ember: #be4c00;
+  --color-accent: #7621b0;
+  --color-whatsapp: #0f7a3d;
+  --color-shadow: rgb(12 12 12 / 0.4);
+  --color-focus: #9b3bd9;
+  --color-shadow-light: rgb(255 255 255 / 0.2);
+  --color-drop: rgb(12 12 12 / 0.18);
+  --font-display: "Kanit", system-ui, sans-serif;
+  --page: 1200px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --section: clamp(72px, 10vw, 144px);
+  --round: clamp(32px, 4vw, 60px);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 body {
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #09090d;
-  color: #ffffff;
-  overflow-x: hidden;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 1.6;
+  font-synthesis: none;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button, input, textarea { font: inherit; color: inherit; }
+ul, ol { list-style: none; }
+h1, h2, h3, h4 { font-weight: 500; line-height: 1.15; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { width: min(100% - 2 * var(--gutter), var(--page)); margin-inline: auto; }
+
+.giant {
+  font-size: clamp(3.5rem, 12vw, 10rem);
+  font-weight: 900;
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-align: center;
 }
 
-button,
-a {
-  font-family: inherit;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 32px;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform 120ms var(--ease-out), opacity 120ms var(--ease-out);
 }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); opacity: 0.8; }
+.btn-primary { background: var(--color-ink); color: var(--color-paper); }
+.btn-accent { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-paper); }
+.btn[aria-disabled="true"], .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+/* Large buttons, shared by the hero and the project cards. */
+.btn-outline { background: transparent; border: 2px solid var(--color-ink); color: var(--color-ink); }
+.btn-outline:hover, .btn-outline:focus-visible { background: var(--color-ink); color: var(--color-paper); }
+.btn-hero.btn-outline { box-shadow: none; }
+.btn-hero { min-height: 60px; min-width: 220px; font-size: 1.15rem; box-shadow: 0 12px 24px -10px var(--color-shadow); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li { padding: 4px 12px; border: 1px solid var(--color-rule); border-radius: 999px; font-size: 0.875rem; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@keyframes reveal { from { opacity: 0; transform: translateY(32px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Letters rise out of a clean edge, one after another. */
+.rise-word { display: inline-flex; overflow: clip; padding-bottom: 0.18em; margin-bottom: -0.18em; }
+.rise-word span { animation: rise 900ms var(--ease-out) backwards; animation-delay: calc(var(--n) * 70ms + 200ms); }
+@keyframes rise { from { transform: translateY(125%) rotate(8deg); } }
